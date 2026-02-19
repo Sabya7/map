@@ -1,0 +1,6 @@
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-autoconfigure'
+	implementation libs.opentelemetry.api
+	testImplementation libs.junit.jupiter
+	testRuntimeOnly libs.junit.platform.launcher
+}

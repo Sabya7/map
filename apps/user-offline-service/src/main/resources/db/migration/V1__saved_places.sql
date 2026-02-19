@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS saved_places (
+    id BIGSERIAL PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    place_id VARCHAR(255) NOT NULL,
+    name VARCHAR(500),
+    lat DOUBLE PRECISION NOT NULL,
+    lng DOUBLE PRECISION NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, place_id)
+);

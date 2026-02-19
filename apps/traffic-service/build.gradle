@@ -1,0 +1,13 @@
+plugins {
+	alias(libs.plugins.spring.boot)
+}
+
+dependencies {
+	implementation libs.spring.boot.starter.web
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+	implementation 'org.springframework.boot:spring-boot-starter-kafka'
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	implementation libs.spring.boot.starter.actuator
+	implementation project(':libs:map-common')
+	testImplementation libs.spring.boot.starter.test
+}

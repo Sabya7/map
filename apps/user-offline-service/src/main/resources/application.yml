@@ -1,0 +1,10 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: user-offline-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:map}
+    username: ${POSTGRES_USER:map}
+    password: ${POSTGRES_PASSWORD:map}

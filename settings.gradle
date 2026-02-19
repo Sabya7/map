@@ -1,0 +1,20 @@
+rootProject.name = 'map'
+
+dependencyResolutionManagement {
+	repositories {
+		mavenCentral()
+	}
+}
+
+include 'apps:geocoding-service'
+include 'apps:tile-service'
+include 'apps:routing-service'
+include 'apps:api-gateway'
+include 'apps:places-service'
+include 'apps:traffic-service'
+include 'apps:user-offline-service'
+include 'apps:websocket-gateway'
+include 'libs:map-common'
+include 'libs:map-spatial'
+include 'libs:map-api-contract'
+include 'libs:map-observability'

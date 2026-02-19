@@ -1,0 +1,24 @@
+plugins {
+	alias(libs.plugins.spring.boot)
+}
+
+dependencies {
+	implementation libs.spring.boot.starter.web
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.flywaydb:flyway-core'
+	implementation 'org.flywaydb:flyway-database-postgresql'
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	implementation libs.spring.boot.starter.actuator
+	implementation libs.micrometer.registry.prometheus
+	implementation libs.postgresql
+	implementation project(':libs:map-common')
+	implementation project(':libs:map-spatial')
+	implementation project(':libs:map-api-contract')
+	implementation project(':libs:map-observability')
+	testImplementation libs.spring.boot.starter.test
+	testRuntimeOnly libs.junit.platform.launcher
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

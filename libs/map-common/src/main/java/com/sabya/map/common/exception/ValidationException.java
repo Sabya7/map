@@ -1,0 +1,13 @@
+package com.sabya.map.common.exception;
+
+
+public class ValidationException extends MapException {
+
+	public ValidationException(String message) {
+		super(message);
+	}
+
+	public ValidationException(String message, Throwable cause) {
+		super(message, cause);
+	}
+}

@@ -1,0 +1,11 @@
+plugins {
+	alias(libs.plugins.spring.boot)
+}
+
+dependencies {
+	implementation libs.spring.boot.starter.web
+	implementation 'org.springframework.boot:spring-boot-starter-data-elasticsearch'
+	implementation project(':libs:map-common')
+	implementation project(':libs:map-api-contract')
+	testImplementation libs.spring.boot.starter.test
+}

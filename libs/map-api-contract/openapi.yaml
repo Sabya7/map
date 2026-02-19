@@ -1,0 +1,189 @@
+openapi: 3.0.3
+info:
+  title: Map Platform API
+  version: 1.0.0
+  description: Geocoding, routing, and places APIs
+
+paths:
+  /v1/geocode:
+    post:
+      summary: Forward geocode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeocodeRequest'
+      responses:
+        '200':
+          description: Geocode results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeocodeResponse'
+  /v1/reverse-geocode:
+    post:
+      summary: Reverse geocode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReverseGeocodeRequest'
+      responses:
+        '200':
+          description: Address result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeocodeResult'
+  /v1/route:
+    post:
+      summary: Compute route
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RouteRequest'
+      responses:
+        '200':
+          description: Route result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteResponse'
+  /v1/places/search:
+    get:
+      summary: Search places
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: lat
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: lng
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: radius
+          in: query
+          schema:
+            type: integer
+            default: 5000
+      responses:
+        '200':
+          description: Place search results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceSearchResponse'
+
+components:
+  schemas:
+    GeocodeRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+    GeocodeResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeocodeResult'
+    GeocodeResult:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+        formattedAddress:
+          type: string
+        addressComponents:
+          type: object
+    ReverseGeocodeRequest:
+      type: object
+      required: [lat, lng]
+      properties:
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+    RouteRequest:
+      type: object
+      required: [origin, destination]
+      properties:
+        origin:
+          $ref: '#/components/schemas/LatLng'
+        destination:
+          $ref: '#/components/schemas/LatLng'
+        mode:
+          type: string
+          enum: [driving, walking, cycling]
+          default: driving
+    LatLng:
+      type: object
+      required: [lat, lng]
+      properties:
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+    RouteResponse:
+      type: object
+      properties:
+        distance:
+          type: number
+        duration:
+          type: number
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/RouteStep'
+        polyline:
+          type: string
+    RouteStep:
+      type: object
+      properties:
+        instruction:
+          type: string
+        distance:
+          type: number
+        duration:
+          type: number
+    PlaceSearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaceResult'
+    PlaceResult:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        category:
+          type: string

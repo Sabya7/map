@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    gateway:
+      default-filters:
+        - RequestId
+        - name: RateLimit
+          args:
+            limit: 100
+        - ApiKeyAuth
+      routes:
+        - id: geocoding
+          uri: http://localhost:8081
+          predicates:
+            - Path=/v1/geocode/**,/v1/reverse-geocode/**
+        - id: routing
+          uri: http://localhost:8082
+          predicates:
+            - Path=/v1/route/**
+        - id: tiles
+          uri: http://localhost:8083
+          predicates:
+            - Path=/tiles/**,/styles/**
+        - id: places
+          uri: http://localhost:8084
+          predicates:
+            - Path=/v1/places/**
+        - id: user
+          uri: http://localhost:8085
+          predicates:
+            - Path=/v1/places/saved/**,/v1/offline/**
+        - id: traffic
+          uri: http://localhost:8086
+          predicates:
+            - Path=/v1/incidents/**
